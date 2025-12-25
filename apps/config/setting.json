@@ -1,0 +1,13 @@
+{
+    "postgres": {
+        "user": "postgres",
+        "host": "localhost",
+        "database": "bachhoaxanh_db",
+        "password": "21092004", 
+        "port": 5432
+    },
+    "jwt": {
+        "secret": "bi_mat_khong_the_bat_mi",
+        "expire": "1h"
+    }
+}

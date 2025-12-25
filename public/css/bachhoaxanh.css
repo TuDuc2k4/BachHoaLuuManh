@@ -1,0 +1,100 @@
+/* public/css/bachhoaxanh.css */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- HEADER --- */
+.bhx-header {
+    background-color: #008848; /* Màu xanh Bách Hóa XANH */
+    padding: 15px 0;
+    color: white;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 24px; font-weight: bold; }
+
+.search-bar { display: flex; width: 50%; }
+.search-bar input { width: 100%; padding: 8px; border: none; border-radius: 4px 0 0 4px; outline: none; }
+.search-bar button { padding: 8px 15px; border: none; background: #fff; border-radius: 0 4px 4px 0; cursor: pointer; }
+
+.user-area a { color: white; text-decoration: none; margin-left: 10px; font-size: 14px; }
+.btn-admin-nav { background: #ffc107; color: #000 !important; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+
+/* --- MAIN LAYOUT --- */
+.main-layout { display: flex; margin-top: 20px; gap: 20px; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 250px;
+    background: #fff;
+    border-radius: 5px;
+    overflow: hidden;
+    height: fit-content;
+}
+
+.category-header {
+    background: #008848;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.category-list { list-style: none; padding: 0; margin: 0; }
+.category-list li { border-bottom: 1px solid #eee; }
+.category-list li a {
+    display: block; padding: 10px;
+    color: #333; text-decoration: none;
+    transition: 0.2s;
+}
+.category-list li a:hover { background: #f9f9f9; color: #008848; }
+
+/* --- CONTENT --- */
+.content { flex: 1; }
+.banner { margin-bottom: 20px; }
+
+/* --- PRODUCT GRID --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Tự động chia cột */
+    gap: 15px;
+}
+
+.product-item {
+    background: #fff;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    border: 1px solid #eee;
+}
+.product-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+.img-wrap { height: 180px; display: flex; justify-content: center; align-items: center; padding: 10px; }
+.img-wrap img { max-width: 100%; max-height: 100%; }
+
+.info-wrap { padding: 10px; text-align: center; }
+.pro-name { font-size: 14px; color: #333; height: 40px; overflow: hidden; margin: 0 0 10px; }
+.pro-price { color: #d0021b; font-weight: bold; font-size: 16px; margin: 5px 0; }
+.btn-buy {
+    background: white; border: 1px solid #008848; color: #008848;
+    padding: 5px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;
+    margin-top: 5px; width: 100%;
+}
+.btn-buy:hover { background: #008848; color: white; }
+.category-active {
+    color: #008848 !important; /* Dùng !important để đè lên màu mặc định */
+    font-weight: bold;
+    background-color: #f0f0f0;
+}

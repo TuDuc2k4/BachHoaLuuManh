@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bách Hóa Xanh - Trang Chủ</title>
+    <link rel="stylesheet" href="/static/css/bachhoaxanh.css">
+</head>
+<body>
+
+    <header class="bhx-header">
+        <div class="container header-content">
+            <div class="logo">
+                <span style="color:yellow; font-weight:900;">Bách Hóa</span> Lưu Manh
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Bạn tìm gì ở Bách Hóa Lưu Manh?">
+                <button>🔍</button>
+            </div>
+
+            <div class="user-area">
+                <% if (user) { %>
+                    <span class="welcome-text">Chào, <%= user.fullName %></span>
+                    
+                    <% if (user.role === 'admin') { %>
+                        <a href="/product/admin" class="btn-admin-nav">
+                            ⚙️ Quản Lý SP
+                        </a>
+                    <% } %>
+
+                    <a href="/auth/logout" class="btn-logout">Đăng xuất</a>
+                <% } else { %>
+                    <a href="/auth/login" class="btn-login">Đăng nhập</a>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-layout">
+        
+        <aside class="sidebar">
+            <div class="category-header">📂 DANH MỤC SẢN PHẨM</div>
+            <ul class="category-list">
+                <li><a href="#">Thịt, Cá, Trứng, Hải Sản</a></li>
+                <li><a href="#">Rau, Củ, Nấm, Trái Cây</a></li>
+                <li><a href="#">Dầu Ăn, Nước Chấm, Gia Vị</a></li>
+                <li><a href="#">Gạo, Bột, Đồ Khô</a></li>
+                <li><a href="#">Mì, Miến, Cháo, Phở</a></li>
+                <li><a href="#">Sữa Các Loại</a></li>
+                <li><a href="#">Kem, Sữa Chua</a></li>
+                <li><a href="#">Thực Phẩm Đông Mát</a></li>
+                <li><a href="#">Bia, Nước Giải Khát</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="banner">
+                <h2 style="color: #d0021b; background: yellow; padding: 10px; text-align: center; border-radius: 5px;">
+                    KHUYẾN MÃI SỐC - MUA LÀ LỜI
+                </h2>
+            </div>
+
+            <div class="product-grid">
+                <% products.forEach(function(pro) { %>
+                    <div class="product-item">
+                        <div class="img-wrap">
+                            <img src="/static/images/<%= pro.image %>" alt="<%= pro.name %>" onerror="this.src='https://via.placeholder.com/150'">
+                        </div>
+                        <div class="info-wrap">
+                            <h3 class="pro-name"><%= pro.name %></h3>
+                            <p class="pro-price"><%= new Intl.NumberFormat('vi-VN').format(pro.price) %>₫</p>
+                            <button class="btn-buy">CHỌN MUA</button>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

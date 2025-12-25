@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <style>
+        /* CSS nội bộ cho nhanh, bạn có thể tách ra file css riêng */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; color: #fff; text-decoration: none; }
+        .btn-add { background: #28a745; }
+        .btn-delete { background: #dc3545; padding: 5px 10px; font-size: 12px; }
+        .btn-edit { background: #ffc107; color: #000; padding: 5px 10px; font-size: 12px; }
+        
+        /* Grid sản phẩm */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { width: 100%; height: 180px; object-fit: cover; }
+        .card-body { padding: 15px; }
+        .price { color: #d0021b; font-weight: bold; font-size: 18px; }
+
+        /* Form styling */
+        .form-group { margin-bottom: 15px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        
+        /* Simple Modal */
+        .panel { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h2>Quản trị Bách Hóa</h2>
+                <p>Xin chào, <%= user.fullName %> (Admin)</p>
+            </div>
+            <div>
+                <a href="/" class="btn" style="background:#6c757d">Về trang chủ</a>
+                <a href="/auth/logout" class="btn" style="background:#343a40">Đăng xuất</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Thêm sản phẩm mới</h3>
+            <form action="/product/insert" method="POST" enctype="multipart/form-data">
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 2"><input type="text" name="name" placeholder="Tên sản phẩm" required></div>
+                    <div style="flex: 1"><input type="number" name="price" placeholder="Giá tiền" required></div>
+                    <div style="flex: 1"><input type="file" name="image" required></div>
+                    <button type="submit" class="btn btn-add">Thêm ngay</button>
+                </div>
+            </form>
+        </div>
+
+        <h3>Danh sách sản phẩm hiện có</h3>
+        <div class="product-grid">
+            <% products.forEach(function(pro) { %>
+            <div class="product-card">
+                <img src="/static/images/<%= pro.image %>" class="product-img" onerror="this.src='https://via.placeholder.com/150'">
+                <div class="card-body">
+                    <h4><%= pro.name %></h4>
+                    <p class="price"><%= new Intl.NumberFormat('vi-VN').format(pro.price) %>₫</p>
+                    
+                    <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+                        <button class="btn btn-edit" 
+                                onclick="openEditModal('<%= pro.id %>', '<%= pro.name %>', '<%= pro.price %>')">
+                            Sửa
+                        </button>
+
+                        <a href="/product/delete/<%= pro.id %>" class="btn btn-delete" 
+                           onclick="return confirm('Bạn chắc chắn muốn xóa?')">Xóa</a>
+                    </div>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeEditModal()">&times;</span>
+            <h3>Cập nhật sản phẩm</h3>
+            
+            <form action="/product/update" method="POST" enctype="multipart/form-data">
+                <input type="hidden" id="edit-id" name="id">
+
+                <div class="form-group">
+                    <label>Tên sản phẩm:</label>
+                    <input type="text" id="edit-name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Giá tiền:</label>
+                    <input type="number" id="edit-price" name="price" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ảnh mới (Nếu muốn thay đổi):</label>
+                    <input type="file" name="image">
+                </div>
+
+                <button type="submit" class="btn btn-add" style="width: 100%;">Lưu thay đổi</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            display: none; /* Mặc định ẩn */
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); /* Nền tối mờ */
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background-color: white; padding: 25px; border-radius: 8px;
+            width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .close-btn {
+            position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #888;
+        }
+        .close-btn:hover { color: #000; }
+    </style>
+
+    <script>
+        function openEditModal(id, name, price) {
+            // 1. Điền dữ liệu cũ vào form modal
+            document.getElementById('edit-id').value = id;
+            document.getElementById('edit-name').value = name;
+            document.getElementById('edit-price').value = price;
+
+            // 2. Hiện modal lên
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        // Đóng modal khi click ra ngoài vùng trắng
+        window.onclick = function(event) {
+            var modal = document.getElementById('editModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
